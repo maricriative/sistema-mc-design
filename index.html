@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mari Criative Design — Gestão</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF8F6;--c:#fff;--n:#F0E6DE;--nu:#E9D8CC;--ch:#D6B99B;--m:#B99A80;--t:#242321;--g:#5f9c70;--r:#c46a6a;--sh:0 2px 14px #b99a8022}
+.dk{--bg:#1c1b1a;--c:#262524;--n:#33302d;--nu:#3b3733;--t:#f3ece6;--sh:none}
+*{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif;background:var(--bg);color:var(--t);display:flex;min-height:100vh}
+aside{width:224px;background:var(--n);padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.lg{font:600 22px 'Cormorant Garamond',serif;text-align:center;letter-spacing:2px;margin-bottom:18px;line-height:1.1}.lg small{display:block;font:11px system-ui;letter-spacing:5px;color:var(--m)}
+nav button{all:unset;display:flex;gap:10px;padding:11px 14px;border-radius:12px;cursor:pointer;width:100%;box-sizing:border-box;align-items:center}
+nav button.on{background:var(--nu);font-weight:600}nav button:hover{background:var(--nu)}
+#sy{margin-top:auto;font-size:11px;color:var(--m);text-align:center}
+main{flex:1;padding:22px 28px;min-width:0}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}.top h1{font:600 30px 'Cormorant Garamond',serif;margin:0}
+.ck{text-align:right;margin-left:auto}.ck b{font:600 26px 'Cormorant Garamond',serif;letter-spacing:1px}.ck small{display:block;color:var(--m);font-size:11px}
+#q{padding:10px 16px;border-radius:20px;border:1px solid var(--nu);background:var(--c);color:var(--t);width:230px}
+.bl{position:relative}.ib{all:unset;cursor:pointer;font-size:18px;padding:6px 8px;position:relative}
+#bc{position:absolute;top:-2px;right:-2px;background:var(--r);color:#fff;border-radius:10px;font-size:10px;padding:1px 5px}
+.pn{position:absolute;right:0;top:36px;background:var(--c);box-shadow:0 6px 24px #0003;border-radius:14px;width:300px;max-height:360px;overflow:auto;z-index:9;padding:8px;display:none}
+.pn div{padding:8px;border-bottom:1px solid var(--n);font-size:13px}.pn div:hover{background:var(--n);cursor:pointer}
+.card{background:var(--c);border-radius:18px;box-shadow:var(--sh);padding:18px}
+.g{display:grid;gap:16px;margin-bottom:16px}.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.k b{display:block;font:600 28px 'Cormorant Garamond',serif}.k span{color:var(--m)}.k.red b{color:var(--r)}
+h3{font:600 20px 'Cormorant Garamond',serif;margin:0 0 12px}
+.bar{display:flex;align-items:flex-end;gap:10px;height:130px}.bar div{flex:1;text-align:center;font-size:11px;color:var(--m)}.bar i{display:block;background:var(--ch);border-radius:6px 6px 0 0;min-height:2px}
+.dn{width:130px;height:130px;border-radius:50%;margin:auto;-webkit-mask:radial-gradient(circle 38px,transparent 98%,#000);mask:radial-gradient(circle 38px,transparent 98%,#000)}
+.li{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--n);cursor:pointer}.li small{color:var(--m);display:block}
+.tg{padding:2px 10px;border-radius:12px;background:var(--nu);font-size:11px;white-space:nowrap;height:fit-content}.tg.r{background:#c46a6a33;color:var(--r)}.tg.o{background:#e8a35a33}.tg.v{background:#5f9c7033;color:var(--g)}
+table{width:100%;border-collapse:collapse}th{text-align:left;color:var(--m);font-weight:500;font-size:12px}td,th{padding:10px 8px;border-bottom:1px solid var(--n)}.ov{overflow-x:auto}
+button,select,input,textarea{font:inherit;color:var(--t)}
+button.p{background:var(--t);color:var(--bg);border:0;padding:10px 18px;border-radius:12px;cursor:pointer}.dk button.p{background:var(--ch);color:#242321}
+button.r{color:var(--r)}.bt{display:flex;gap:8px;margin-top:14px}.bt button{padding:9px 14px;border-radius:12px;border:1px solid var(--nu);background:var(--c);cursor:pointer}.bt .p{border:0}
+.tb{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}.tb input,.tb select{padding:9px 12px;border-radius:12px;border:1px solid var(--nu);background:var(--c)}
+.kb{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;align-items:flex-start}.col{min-width:210px;width:210px;background:var(--n);border-radius:14px;padding:10px;min-height:140px}
+.col h4{margin:0 0 8px;font-size:12px;display:flex;justify-content:space-between}.cd{background:var(--c);border-radius:12px;padding:10px;margin-bottom:8px;cursor:grab;box-shadow:var(--sh);font-size:13px}.cd small{color:var(--m);display:block}
+.cd.late{border-left:3px solid var(--r)}.cd button{all:unset;cursor:pointer;float:right;color:var(--m)}
+dialog{border:0;border-radius:18px;padding:22px;width:min(480px,94vw);background:var(--c);color:var(--t);box-shadow:0 10px 50px #0005}dialog::backdrop{background:#0006}
+dialog label{display:block;margin-bottom:10px;font-size:12px;color:var(--m)}dialog input,dialog select,dialog textarea{display:block;width:100%;padding:9px;border-radius:10px;border:1px solid var(--nu);background:var(--bg);margin-top:4px}
+.ch{max-height:52vh;overflow:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:12px}.ms{max-width:75%;padding:10px 14px;border-radius:14px;background:var(--n)}.ms.me{align-self:flex-end;background:var(--ch);color:#242321}.ms small{display:block;font-size:10px;opacity:.7}
+.em{color:var(--m);padding:18px;text-align:center}
+@media(max-width:800px){body{display:block}aside{position:fixed;bottom:0;top:auto;width:100%;height:auto;flex-direction:row;z-index:8;padding:6px}.lg,#sy{display:none}nav{display:flex;width:100%}nav button{flex-direction:column;font-size:10px;gap:2px;padding:6px;align-items:center}main{padding:14px 12px 84px}#q{width:100%}}
+</style></head><body>
+<aside><div class="lg">MARI CRIATIVE<small>DESIGN</small></div><nav id="nv"></nav><div id="sy">Dados só neste navegador</div></aside>
+<main>
+<div class="top"><div><h1 id="hi"></h1><small style="color:var(--m)">Aqui está o resumo do seu negócio hoje.</small></div>
+<div class="ck"><b id="cl"></b><small id="dt"></small></div>
+<div class="bl" style="position:relative"><input id="q" placeholder="Buscar pedidos, clientes…" oninput="srch(this.value)"><div class="pn" id="sr"></div></div>
+<div class="bl"><button class="ib" onclick="tgl('np')">🔔<span id="bc"></span></button><div class="pn" id="np"></div></div>
+<button class="ib" onclick="document.body.classList.toggle('dk');C.dk=document.body.classList.contains('dk');sv()">◐</button></div>
+<div id="v"></div></main>
+<dialog id="dg"></dialog>
+<script>
+const $=s=>document.querySelector(s),ST=['Novo pedido','Aguardando arte','Arquivo enviado à cliente','Aguardando aprovação da cliente','Enviar para impressão','Aguardando fornecedor','Em produção / montagem','Postar nos Correios','Pedido despachado','Finalizado — entregue'],
+PR=['Convites','Caixinhas personalizadas','Sacolinhas','Cadernos','Planners','Adesivos','Tags','Menus','Save the Date','Lembranças','Kits personalizados','Papelaria para debutantes','Papelaria para casamentos','Papelaria para aniversários'],
+K=['o','c','m','l'];
+let S=JSON.parse(localStorage.mcd||'{"o":{},"c":{},"m":{},"l":{},"d":{}}'),C=JSON.parse(localStorage.mcc||'{}'),V='home',dirty=0;
+const sv=()=>localStorage.mcc=JSON.stringify(C),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),R=k=>Object.values(S[k]),
+brl=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),
+today=()=>new Date().toLocaleDateString('sv',{timeZone:'America/Sao_Paulo'}),dd=d=>Math.round((new Date(d)-new Date(today()))/864e5),
+esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),fd=d=>d?d.split('-').reverse().join('/'):'—',
+put=(k,o)=>{o.u=Date.now();S[k][o.id]=o},rm=(k,id)=>{delete S[k][id];S.d[id]=Date.now()},
+log=x=>put('l',{id:uid(),t:Date.now(),x,by:C.who}),
+save=()=>{localStorage.mcd=JSON.stringify(S);dirty=1;render();setTimeout(sync,600)},
+late=o=>o.st<9&&o.ent&&dd(o.ent)<0,sal=o=>(o.tot||0)-(o.rec||0),tgl=i=>{const e=$('#'+i);e.style.display=e.style.display=='block'?'none':'block'};
+function form(t,f,v,ok,del){const d=$('#dg');d.innerHTML=`<form><h3>${t}</h3>${f.map(([k,l,ty,x,rq])=>`<label>${l}${rq?' *':''}${ty=='select'?`<select name=${k}>${x.map(o=>Array.isArray(o)?o:[o,o]).map(o=>`<option value="${o[0]}"${(v[k]??'')==o[0]?' selected':''}>${o[1]}</option>`).join('')}</select>`:ty=='textarea'?`<textarea name=${k}>${esc(v[k])}</textarea>`:`<input name=${k} type=${ty} ${ty=='number'?'step=.01':''} value="${esc(v[k])}" ${x?`list=${x}`:''} ${rq?'required':''}>`}</label>`).join('')}
+<div class=bt><button class=p>Salvar</button>${del?'<button type=button id=xd class=r>Excluir</button>':''}<button type=button onclick="dg.close()">Cancelar</button></div></form>`;
+const fm=d.querySelector('form');fm.onsubmit=e=>{e.preventDefault();const o={};new FormData(fm).forEach((x,k)=>o[k]=x.trim?x.trim():x);ok(o);d.close()};
+if(del)$('#xd').onclick=()=>{if(confirm('Excluir este registro? Não dá para desfazer.')){del();d.close()}};d.showModal()}
+function eO(id){const o=S.o[id]||{st:0,qtd:1,rec:0};form(id?`Pedido #${o.n}`:'Novo pedido',[['cli','Cliente','text','dcl',1],['tel','Telefone / WhatsApp','tel'],['prod','Produto','text','pr',1],['desc','Descrição detalhada','textarea'],['qtd','Quantidade','number'],['tot','Valor total (R$)','number',0,1],['rec','Valor recebido (R$)','number'],['ent','Entrega prevista','date',0,1],['st','Status','select',ST.map((s,i)=>[i,s])],['obs','Observações','textarea']],o,v=>{
+const nw=!o.id,p=o.st,n=nw?{id:uid(),n:Math.max(0,...R('o').map(x=>x.n))+1,cat:Date.now(),sd:Date.now()}:o;
+Object.assign(n,v,{qtd:+v.qtd||1,tot:+v.tot||0,rec:+v.rec||0,st:+v.st});if(!nw&&p!==n.st)n.sd=Date.now();
+if(!R('c').some(c=>c.nome.toLowerCase()==n.cli.toLowerCase()))put('c',{id:uid(),nome:n.cli,tel:n.tel||''});
+put('o',n);log(nw?`Pedido #${n.n} cadastrado (${n.cli})`:p!==n.st?`Pedido #${n.n} → ${ST[n.st]}`:`Pedido #${n.n} atualizado`);save()},id&&(()=>{rm('o',id);log(`Pedido #${o.n} excluído`);save()}))}
+function eC(id){const c=S.c[id]||{};form(id?'Cliente':'Novo cliente',[['nome','Nome','text',0,1],['tel','Telefone / WhatsApp','tel'],['mail','E-mail','email'],['end','Endereço','text'],['obs','Observações','textarea']],c,v=>{put('c',Object.assign(c.id?c:{id:uid()},v));save()},id&&(()=>{rm('c',id);save()}))}
+function mv(id,s){const o=S.o[id];if(o.st==s)return;o.st=s;o.sd=Date.now();put('o',o);log(`Pedido #${o.n} → ${ST[s]}`);save()}
+function notifs(){const a=[],O=R('o');O.filter(o=>o.st<9&&o.ent).forEach(o=>{const d=dd(o.ent),t=`#${o.n} ${o.cli}`;d<0?a.push([`🔴 ${t}: atrasado ${-d} dia(s)`,'ped']):d==0?a.push([`🟠 ${t}: entrega HOJE`,'ped']):d==1&&a.push([`🟡 ${t}: entrega amanhã`,'ped'])});
+O.filter(o=>o.st==3&&Date.now()-o.sd>3*864e5).forEach(o=>a.push([`⏳ #${o.n} ${o.cli}: aprovação parada há ${Math.floor((Date.now()-o.sd)/864e5)} dias`,'kan']));
+O.filter(o=>o.st==9&&sal(o)>0).forEach(o=>a.push([`💰 #${o.n} ${o.cli}: entregue com saldo ${brl(sal(o))}`,'ped']));
+const u=R('m').filter(m=>m.by!=C.who&&m.t>(C.lr||0)).length;u&&a.push([`💬 ${u} mensagem(ns) nova(s) no chat`,'chat']);return a}
+function bell(){const n=notifs();$('#bc').textContent=n.length||'';$('#bc').style.display=n.length?'':'none';$('#np').innerHTML=n.length?n.map(x=>`<div onclick="go('${x[1]}');$('#np').style.display='none'">${x[0]}</div>`).join(''):'<div class=em>Nada pendente 🎉</div>'}
+function srch(q){q=q.toLowerCase();const e=$('#sr');if(!q){e.style.display='none';return}const r=[...R('o').filter(o=>(o.cli+o.prod+'#'+o.n).toLowerCase().includes(q)).map(o=>`<div onclick="eO('${o.id}')">Pedido #${o.n} — ${esc(o.cli)}<br><small>${esc(o.prod)}</small></div>`),...R('c').filter(c=>c.nome.toLowerCase().includes(q)).map(c=>`<div onclick="eC('${c.id}')">Cliente — ${esc(c.nome)}</div>`)];e.innerHTML=r.join('')||'<div class=em>Nada encontrado</div>';e.style.display='block'}
+const lbl=o=>{const d=dd(o.ent);return o.st==9?'<span class="tg v">Entregue</span>':!o.ent?'':d<0?'<span class="tg r">Atrasado</span>':d==0?'<span class="tg o">Hoje</span>':d==1?'<span class="tg o">Amanhã</span>':`<span class=tg>${d} dias</span>`};
+const V_={
+home(){const O=R('o'),A=O.filter(o=>o.st<9),mes=new Date().toISOString().slice(0,7),M=O.filter(o=>new Date(o.cat).toISOString().slice(0,7)==mes),
+prox=A.filter(o=>o.ent&&dd(o.ent)<=3&&dd(o.ent)>=0),pr=[...A].filter(o=>o.ent).sort((a,b)=>a.ent>b.ent?1:-1).slice(0,5),
+ms=[...Array(6)].map((_,i)=>{const d=new Date();d.setMonth(d.getMonth()-5+i,1);const k=d.toISOString().slice(0,7);return[d.toLocaleDateString('pt-BR',{month:'short'}),O.filter(o=>new Date(o.cat).toISOString().slice(0,7)==k).reduce((s,o)=>s+o.tot,0)]}),mx=Math.max(1,...ms.map(x=>x[1])),
+cn=ST.map((s,i)=>[s,A.filter(o=>o.st==i).length]).filter(x=>x[1]),tot=A.length||1;let ac=0;const cs=cn.map((x,i)=>{const a=ac;ac+=x[1]/tot*100;return`hsl(28,35%,${78-i*7}%) ${a}% ${ac}%`}).join(',');
+return`<div class="g g4"><div class="card k"><b>${A.length}</b><span>Pedidos ativos</span></div><div class="card k red"><b>${A.filter(late).length}</b><span>Atrasados</span></div><div class="card k"><b>${prox.length}</b><span>Entregas próximas (3 dias)</span></div><div class="card k"><b>${brl(M.reduce((s,o)=>s+o.tot,0))}</b><span>Faturamento do mês</span></div><div class="card k"><b>${brl(O.reduce((s,o)=>s+sal(o),0))}</b><span>A receber</span></div><div class="card k"><b>${O.filter(o=>o.st==3).length}</b><span>Aguardando aprovação</span></div></div>
+<div class="g g3"><div class=card><h3>Faturamento por mês</h3><div class=bar>${ms.map(x=>`<div title="${brl(x[1])}"><i style="height:${x[1]/mx*100}px"></i>${x[0]}</div>`).join('')}</div></div>
+<div class=card><h3>Pedidos por status</h3>${cn.length?`<div class=dn style="background:conic-gradient(${cs})"></div><div style="margin-top:10px;font-size:12px">${cn.map(x=>`${x[0]}: <b>${x[1]}</b>`).join(' · ')}</div>`:'<div class=em>Sem pedidos ativos</div>'}</div>
+<div class=card><h3>Próximas entregas</h3>${pr.map(o=>`<div class=li onclick="eO('${o.id}')"><span>${esc(o.cli)}<small>${fd(o.ent)} · ${esc(o.prod)} · falta ${brl(sal(o))}</small></span>${lbl(o)}</div>`).join('')||'<div class=em>Nenhuma entrega agendada</div>'}</div></div>
+<div class=card><h3>Atividade recente</h3>${R('l').sort((a,b)=>b.t-a.t).slice(0,8).map(l=>`<div class=li style="cursor:default"><span>${esc(l.x)}<small>${esc(l.by||'')} · ${new Date(l.t).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}</small></span></div>`).join('')||'<div class=em>Cadastre o primeiro pedido para começar ✨</div>'}</div>`},
+ped(){const f=C.f??'',q=(C.q||'').toLowerCase(),L=R('o').filter(o=>(f===''||o.st==f)&&(o.cli+o.prod+'#'+o.n).toLowerCase().includes(q)).sort((a,b)=>b.n-a.n);
+return`<div class=tb><button class=p onclick="eO()">+ Novo Pedido</button><input placeholder="Filtrar…" value="${esc(C.q)}" oninput="C.q=this.value;sv();render();this.focus()"><select onchange="C.f=this.value;sv();render()"><option value="">Todos os status</option>${ST.map((s,i)=>`<option value=${i}${f==i&&f!==''?' selected':''}>${s}</option>`).join('')}</select></div>
+<div class="card ov"><table><tr><th>Nº<th>Cliente<th>Produto<th>Entrega<th>Total<th>Saldo<th>Status<th></tr>${L.map(o=>`<tr><td>#${o.n}<td>${esc(o.cli)}<td>${esc(o.prod)} (${o.qtd})<td>${fd(o.ent)} ${lbl(o)}<td>${brl(o.tot)}<td style="color:${sal(o)>0?'var(--r)':'var(--g)'}">${brl(sal(o))}<td><select onchange="mv('${o.id}',+this.value)">${ST.map((s,i)=>`<option value=${i}${o.st==i?' selected':''}>${s}</option>`).join('')}</select><td><button class=ib onclick="eO('${o.id}')">✎</button></tr>`).join('')}</table>${L.length?'':'<div class=em>Nenhum pedido encontrado.</div>'}</div>`},
+kan(){return`<div class=tb><button class=p onclick="eO()">+ Novo Pedido</button></div><div class=kb>${ST.map((s,i)=>{const L=R('o').filter(o=>o.st==i);return`<div class=col ondragover="event.preventDefault()" ondrop="mv(event.dataTransfer.getData('t'),${i})"><h4>${s}<span>${L.length}</span></h4>${L.map(o=>`<div class="cd${late(o)?' late':''}" draggable=true ondragstart="event.dataTransfer.setData('t','${o.id}')" onclick="eO('${o.id}')">${i<9?`<button title="Avançar" onclick="event.stopPropagation();mv('${o.id}',${i+1})">→</button>`:''}<b>${esc(o.cli)}</b><small>${esc(o.prod)}</small>${brl(o.tot)}<small>${fd(o.ent)} ${late(o)?'⚠ atrasado':''}</small></div>`).join('')}</div>`}).join('')}</div>`},
+cli(){return`<div class=tb><button class=p onclick="eC()">+ Novo Cliente</button></div><div class="card ov"><table><tr><th>Nome<th>WhatsApp<th>Pedidos<th>Total<th>Pendente<th></tr>${R('c').sort((a,b)=>a.nome>b.nome?1:-1).map(c=>{const O=R('o').filter(o=>o.cli.toLowerCase()==c.nome.toLowerCase());return`<tr><td>${esc(c.nome)}<td>${c.tel?`<a href="https://wa.me/55${c.tel.replace(/\D/g,'')}" target=_blank>${esc(c.tel)}</a>`:'—'}<td>${O.length}<td>${brl(O.reduce((s,o)=>s+o.tot,0))}<td>${brl(O.reduce((s,o)=>s+sal(o),0))}<td><button class=ib onclick="eC('${c.id}')">✎</button></tr>`}).join('')}</table>${R('c').length?'':'<div class=em>Nenhum cliente ainda. Eles são criados ao cadastrar pedidos.</div>'}</div>`},
+chat(){C.lr=Date.now();sv();return`<div class=card><h3>Observações da equipe</h3><div class=ch id=cm>${R('m').sort((a,b)=>a.t-b.t).map(m=>`<div class="ms${m.by==C.who?' me':''}"><small>${esc(m.by)} · ${new Date(m.t).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}${m.p?' · Pedido #'+m.p:''}</small>${esc(m.x)}</div>`).join('')||'<div class=em>Nenhuma mensagem ainda.</div>'}</div>
+<div class=tb><input id=mt style="flex:1;min-width:180px" placeholder="Escreva uma observação…" onkeydown="if(event.key=='Enter')sm()"><select id=mp><option value="">Sem pedido</option>${R('o').filter(o=>o.st<9).sort((a,b)=>b.n-a.n).map(o=>`<option value=${o.n}>#${o.n} ${esc(o.cli)}</option>`).join('')}</select><button class=p onclick="sm()">Enviar</button></div></div>`},
+cfg(){return`<div class="card" style="max-width:640px"><h3>Quem está usando</h3><div class=tb><select onchange="C.who=this.value;sv();render()">${['Deyvison','Mari'].map(n=>`<option${C.who==n?' selected':''}>${n}</option>`).join('')}</select></div>
+<h3>Sincronizar entre os 2 PCs</h3><p style="color:var(--m)">Cole o link do Apps Script e a mesma chave nos dois computadores (veja o passo a passo no arquivo Code.gs).</p><div class=tb><input id=su style="flex:1" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(C.url)}"><input id=sk placeholder="Chave" value="${esc(C.key)}"><button class=p onclick="C.url=su.value.trim();C.key=sk.value.trim();sv();sync(1)">Salvar e sincronizar</button></div>
+<h3>Avisos e backup</h3><div class=tb><button class=p onclick="Notification.requestPermission().then(()=>alert('Permissão: '+Notification.permission))">Ativar avisos do navegador</button><button class=p onclick="bk()">Exportar backup</button><button class=p onclick="$('#fi').click()">Restaurar backup</button><input id=fi type=file accept=.json hidden onchange="rs(this.files[0])"></div>
+<p style="color:var(--m);font-size:12px">Os dados ficam salvos neste navegador e, com a sincronização ativa, também na planilha/Drive. Se limpar os dados do navegador sem sincronizar, eles se perdem: faça backup.</p></div>`}};
+function sm(){const t=$('#mt').value.trim();if(!t)return;put('m',{id:uid(),by:C.who,x:t,p:$('#mp').value,t:Date.now()});save()}
+function bk(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='mari-backup-'+today()+'.json';a.click()}
+function rs(f){f&&f.text().then(t=>{try{const r=JSON.parse(t);if(confirm('Mesclar o backup com os dados atuais?')){merge(r);save()}}catch(e){alert('Arquivo inválido')}})}
+function merge(r){let ch=0;for(const k of K)for(const id in r[k]||{}){const a=S[k][id],b=r[k][id];if((!a||b.u>a.u)&&(S.d[id]||0)<b.u){S[k][id]=b;ch=1}}
+for(const id in r.d||{})if(r.d[id]>(S.d[id]||0))S.d[id]=r.d[id];for(const k of K)for(const id in S[k])if((S.d[id]||0)>=S[k][id].u){delete S[k][id];ch=1}return ch}
+const st=t=>$('#sy').textContent=t;
+async function sync(m){if(!C.url)return;try{const r=await(await fetch(C.url+'?k='+encodeURIComponent(C.key||''))).json();if(r.erro)throw 0;const ch=merge(r);
+if(ch||dirty||m){await fetch(C.url,{method:'POST',body:JSON.stringify({k:C.key||'',d:S})});dirty=0}localStorage.mcd=JSON.stringify(S);st('Sincronizado às '+new Date().toLocaleTimeString('pt-BR'));if(ch)render()}catch(e){st('Falha ao sincronizar')}}
+const NV=[['home','⌂','Início'],['ped','▤','Pedidos'],['kan','▦','Produção'],['cli','☺','Clientes'],['chat','✉','Chat'],['cfg','⚙','Config.']];
+function go(v){V=v;render()}
+function render(){$('#nv').innerHTML=NV.map(n=>`<button class="${V==n[0]?'on':''}" onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2]}</button>`).join('');
+$('#v').innerHTML=V_[V]();$('#hi').textContent='Olá, '+(C.who||'Mari')+'!';bell();const c=$('#cm');c&&(c.scrollTop=c.scrollHeight)}
+function tick(){const n=new Date(),z={timeZone:'America/Sao_Paulo'};$('#cl').textContent=n.toLocaleTimeString('pt-BR',{...z,hour12:false});$('#dt').textContent=n.toLocaleDateString('pt-BR',{...z,weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · Brasília (GMT-3)'}
+document.body.insertAdjacentHTML('beforeend','<datalist id=dcl></datalist><datalist id=pr>'+PR.map(p=>`<option>${p}</option>`).join('')+'</datalist>');
+if(C.dk)document.body.classList.add('dk');
+setInterval(tick,1e3);tick();render();
+document.addEventListener('focusin',()=>{const l=$('datalist#dcl');if(l)l.innerHTML=R('c').map(c=>`<option>${esc(c.nome)}</option>`).join('')});
+if(!C.who)form('Quem está usando este computador?',[['who','Seu nome','select',['Deyvison','Mari']]],{},v=>{C.who=v.who;sv();render()});
+sync();setInterval(sync,2e4);
+if('Notification' in window&&Notification.permission=='granted'){const n=notifs();n.length&&new Notification('Mari Criative Design',{body:n.length+' pendência(s) hoje'})}
+</script></body></html>
