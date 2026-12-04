@@ -109,8 +109,12 @@ function rs(f){f&&f.text().then(t=>{try{const r=JSON.parse(t);if(confirm('Mescla
 function merge(r){let ch=0;for(const k of K)for(const id in r[k]||{}){const a=S[k][id],b=r[k][id];if((!a||b.u>a.u)&&(S.d[id]||0)<b.u){S[k][id]=b;ch=1}}
 for(const id in r.d||{})if(r.d[id]>(S.d[id]||0))S.d[id]=r.d[id];for(const k of K)for(const id in S[k])if((S.d[id]||0)>=S[k][id].u){delete S[k][id];ch=1}return ch}
 const st=t=>$('#sy').textContent=t;
-async function sync(m){if(!C.url)return;try{const r=await(await fetch(C.url+'?k='+encodeURIComponent(C.key||''))).json();if(r.erro)throw 0;const ch=merge(r);
-if(ch||dirty||m){await fetch(C.url,{method:'POST',body:JSON.stringify({k:C.key||'',d:S})});dirty=0}LS.mcd=JSON.stringify(S);st('Sincronizado às '+new Date().toLocaleTimeString('pt-BR'));if(ch)render()}catch(e){st('Falha ao sincronizar')}}
+async function sync(m){if(!C.url)return;const fail=t=>{st('Falha: '+t);m&&alert('Falha na sincronização:\n'+t)};
+if(!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(C.url))return fail('o link deve começar com https://script.google.com/macros/s/ e terminar com /exec (não use o link do editor).');
+try{const tx=await(await fetch(C.url+'?k='+encodeURIComponent(C.key||''))).text();let r;try{r=JSON.parse(tx)}catch(e){return fail('o Google não liberou o acesso. Refaça a implantação com "Quem pode acessar: Qualquer pessoa" e copie o novo link /exec.')}
+if(r.erro)return fail('chave incorreta. Use a mesma chave que está na linha CHAVE do Code.gs.');
+const ch=merge(r);if(ch||dirty||m){await fetch(C.url,{method:'POST',mode:'no-cors',body:JSON.stringify({k:C.key||'',d:S})});dirty=0}
+LS.mcd=JSON.stringify(S);st('Sincronizado às '+new Date().toLocaleTimeString('pt-BR'));m&&alert('Sincronização funcionando ✔');if(ch)render()}catch(e){fail('sem conexão com o Google. Confira a internet e se o link está completo.')}}
 const NV=[['home','⌂','Início'],['ped','▤','Pedidos'],['kan','▦','Produção'],['cli','☺','Clientes'],['chat','✉','Chat'],['cfg','⚙','Config.']];
 function go(v){V=v;render()}
 function render(){$('#nv').innerHTML=NV.map(n=>`<button class="${V==n[0]?'on':''}" onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2]}</button>`).join('');
