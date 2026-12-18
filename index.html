@@ -58,6 +58,7 @@ dialog label{display:block;margin-bottom:10px;font-size:12px;color:var(--s)}dial
 .wh{padding:12px 6px;text-align:center;font-weight:600;font-size:11px;letter-spacing:.6px;text-transform:uppercase;border-bottom:1.5px solid var(--m);border-right:1px solid var(--nu)}
 .dy{min-height:108px;padding:8px;border-right:1px solid var(--nu);border-bottom:1px solid var(--nu);cursor:pointer;min-width:0}.dy:hover{background:var(--n)}
 .cg>div:nth-child(7n){border-right:0}
+.dy.sel{background:var(--n);box-shadow:inset 0 0 0 2px var(--m)}
 .dn2{font-weight:500;margin-bottom:2px}
 .dy.td .dn2 span{display:inline-block;min-width:24px;text-align:center;border-radius:12px;background:var(--t);color:var(--bg);padding:0 6px}
 .chip{display:flex;gap:5px;align-items:center;border-radius:8px;padding:3px 6px;margin-top:4px;font-size:11px;color:#242321;border:1px solid #0001;cursor:pointer;line-height:1.25}
@@ -119,7 +120,8 @@ put=(k,o)=>{o.u=Date.now();S[k][o.id]=o},rm=(k,id)=>{delete S[k][id];S.d[id]=Dat
 log=x=>put('l',{id:uid(),t:Date.now(),x,by:C.who}),
 save=()=>{LS.mcd=JSON.stringify(S);dirty=1;render();setTimeout(sync,600)},
 late=o=>o.st<9&&o.ent&&dd(o.ent)<0,sal=o=>(o.tot||0)-(o.rec||0),tgl=i=>{const e=$('#'+i);e.style.display=e.style.display=='block'?'none':'block'};
-let AM=today().slice(0,7);
+let AM=today().slice(0,7),SD=today();
+function sd(d){SD=d;render()}
 function form(t,f,v,ok,del,lb){const d=$('#dg');d.innerHTML=`<form><h3>${t}</h3>${f.map(([k,l,ty,x,rq])=>`<label>${l}${rq?' *':''}${ty=='select'?`<select name=${k}>${x.map(o=>Array.isArray(o)?o:[o,o]).map(o=>`<option value="${o[0]}"${(v[k]??'')==o[0]?' selected':''}>${o[1]}</option>`).join('')}</select>`:ty=='textarea'?`<textarea name=${k}>${esc(v[k])}</textarea>`:`<input name=${k} type=${ty} ${ty=='number'?'step=.01':''} value="${esc(v[k])}" ${x?`list=${x}`:''} ${rq?'required':''}>`}</label>`).join('')}
 <div class=bt><button class=p>${lb||'Salvar'}</button>${del?'<button type=button id=xd class=r>Excluir</button>':''}${lb?'':'<button type=button onclick="dg.close()">Cancelar</button>'}</div></form>`;
 const fm=d.querySelector('form');fm.onsubmit=e=>{e.preventDefault();const o={};new FormData(fm).forEach((x,k)=>o[k]=x.trim?x.trim():x);ok(o);d.close()};
@@ -149,7 +151,7 @@ function srch(q){q=q.toLowerCase();const e=$('#sr');if(!q){e.style.display='none
 const lbl=o=>{const d=dd(o.ent);return o.st==9?'<span class="tg v">Entregue</span>':!o.ent?'':d<0?'<span class="tg r">Atrasado</span>':d==0?'<span class="tg o">Hoje</span>':d==1?'<span class="tg o">Amanhã</span>':`<span class=tg>${d} dias</span>`};
 const byEnt=(a,b)=>(a.ent||'9999')>(b.ent||'9999')?1:(a.ent||'9999')<(b.ent||'9999')?-1:a.n-b.n;
 const evs=ds=>[...R('o').filter(o=>o.ent==ds).map(o=>({k:'o',id:o.id,ic:'truck',col:'#5f9c70',bg:rc(o.resp),tx:`${o.cli} — ${o.prod}`,done:o.st==9,s:'0'})),...R('a').filter(a=>a.dt==ds).map(a=>{const t=TP[a.tipo]||TP['Outro'];return{k:'a',id:a.id,ic:t[0],col:t[1],bg:rc(a.resp),tx:(a.hr?a.hr+' ':'')+a.tit,s:a.hr||'00'}})].sort((a,b)=>a.s>b.s?1:-1);
-function am(d){if(d===0){AM=today().slice(0,7)}else{const[y,m]=AM.split('-').map(Number);AM=new Date(Date.UTC(y,m-1+d,1)).toISOString().slice(0,7)}render()}
+function am(d){if(d===0){AM=today().slice(0,7);SD=today()}else{const[y,m]=AM.split('-').map(Number);AM=new Date(Date.UTC(y,m-1+d,1)).toISOString().slice(0,7)}render()}
 const V_={
 home(){const O=R('o'),A=O.filter(o=>o.st<9),mes=new Date().toISOString().slice(0,7),M=O.filter(o=>new Date(o.cat).toISOString().slice(0,7)==mes),
 prox=A.filter(o=>o.ent&&dd(o.ent)<=3&&dd(o.ent)>=0),pr=[...A].filter(o=>o.ent).sort(byEnt).slice(0,8),
@@ -170,13 +172,13 @@ mn=new Date(Date.UTC(y,m-1,1)).toLocaleDateString('pt-BR',{month:'long',timeZone
 chip=e=>`<div class=chip style="background:${e.bg};${e.done?'opacity:.55':''}" title="${esc(e.tx)}" onclick="event.stopPropagation();${e.k=='o'?`eO('${e.id}')`:`eA('${e.id}')`}">${I(e.ic,e.col,13)}<span>${esc(e.tx)}</span></div>`;
 let cells=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'].map(d=>`<div class=wh>${d}</div>`).join('');
 for(let i=0;i<f;i++)cells+='<div class=dy style="cursor:default"></div>';
-for(let d=1;d<=n;d++){const ds=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;cells+=`<div class="dy${ds==td?' td':''}" onclick="eA('','${ds}')"><div class=dn2><span>${String(d).padStart(2,'0')}</span></div>${evs(ds).map(chip).join('')}</div>`}
+for(let d=1;d<=n;d++){const ds=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;cells+=`<div class="dy${ds==td?' td':''}${ds==SD?' sel':''}" onclick="sd('${ds}')"><div class=dn2><span>${String(d).padStart(2,'0')}</span></div>${evs(ds).map(chip).join('')}</div>`}
 for(let i=0;i<tail;i++)cells+='<div class=dy style="cursor:default"></div>';
 const up=[...R('o').filter(o=>o.st<9&&o.ent>=td).map(o=>({d:o.ent,k:'o',id:o.id,ic:'truck',col:'#5f9c70',tx:`${o.cli} — ${o.prod}`})),...R('a').filter(a=>a.dt>=td).map(a=>{const t=TP[a.tipo]||TP['Outro'];return{d:a.dt,k:'a',id:a.id,ic:t[0],col:t[1],tx:(a.hr?a.hr+' ':'')+a.tit}})].sort((a,b)=>a.d>b.d?1:-1).slice(0,7);
 return`<div class=ag><div><div class=card style="margin-bottom:16px"><h3>${I('cal','#5f9c70',20)}Legenda</h3><div class=lgd>${I('truck','#5f9c70')}Entrega de pedido</div>${Object.entries(TP).map(([k,t])=>`<div class=lgd>${I(t[0],t[1])}${k}</div>`).join('')}
 <div style="margin-top:10px"><span class=pl style="background:${rc('Deyvison')}">Deyvison</span><span class=pl style="background:${rc('Mariana')}">Mariana</span><span class=pl style="background:${rc('Ambos')}">Ambos</span></div></div>
-<div class=card><h3>${I('clock','#e8a35a',20)}Próximos compromissos</h3>${up.map(e=>`<div class=li onclick="${e.k=='o'?`eO('${e.id}')`:`eA('${e.id}')`}"><span class=ico>${I(e.ic,e.col,16)}<span><b>${fd(e.d)}</b><small>${esc(sh(e.tx,34))}</small></span></span></div>`).join('')||'<div class=em>Nada agendado</div>'}</div></div>
-<div><div class=ah><button class=nb onclick="am(-1)" title="Mês anterior">${I('left','currentColor',22)}</button><div class=pill style="min-width:150px">${mn}</div><button class=nb onclick="am(1)" title="Próximo mês">${I('right','currentColor',22)}</button><div class=pill>${y}</div><button class=p style="margin-left:auto" onclick="am(0)">${I('cal','currentColor',16)}Hoje</button><button class=p onclick="eA('','${td}')">${I('plus','currentColor',16)}Compromisso</button></div>
+<div class=card><h3>${I('clock','#e8a35a',20)}Compromissos do dia ${fd(SD).slice(0,5)}</h3>${evs(SD).map(e=>`<div class=li style="${e.done?'opacity:.55':''}" onclick="${e.k=='o'?`eO('${e.id}')`:`eA('${e.id}')`}"><span class=ico>${I(e.ic,e.col,16)}<span><b>${esc(e.tx)}</b><small>${e.k=='o'?'Entrega de pedido':'Compromisso'}</small></span></span></div>`).join('')||'<div class=em>Nenhum compromisso neste dia</div>'}<div class=bt><button class=p onclick="eA('','${SD}')">${I('plus','currentColor',16)}Compromisso neste dia</button></div></div></div>
+<div><div class=ah><button class=nb onclick="am(-1)" title="Mês anterior">${I('left','currentColor',22)}</button><div class=pill style="min-width:150px">${mn}</div><button class=nb onclick="am(1)" title="Próximo mês">${I('right','currentColor',22)}</button><div class=pill>${y}</div><button class=p style="margin-left:auto" onclick="am(0)">${I('cal','currentColor',16)}Hoje</button><button class=p onclick="eA('','${SD}')">${I('plus','currentColor',16)}Compromisso</button></div>
 <div class="cal ov"><div class=cg>${cells}</div></div></div></div>`},
 cli(){return`<div class=tb><button class=p onclick="eC()">${I('plus','currentColor',16)}Novo Cliente</button></div><div class="card ov"><table><tr><th>Nome<th>WhatsApp<th>Pedidos<th>Total<th>Pendente<th></tr>${R('c').sort((a,b)=>a.nome>b.nome?1:-1).map(c=>{const O=R('o').filter(o=>o.cli.toLowerCase()==c.nome.toLowerCase());return`<tr><td><b>${esc(c.nome)}</b><td>${c.tel?`<a href="https://wa.me/55${c.tel.replace(/\D/g,'')}" target=_blank>${esc(c.tel)}</a>`:'—'}<td>${O.length}<td>${brl(O.reduce((s,o)=>s+o.tot,0))}<td>${brl(O.reduce((s,o)=>s+sal(o),0))}<td><button class=ib onclick="eC('${c.id}')">${I('edit','#B99A80',18)}</button></tr>`}).join('')}</table>${R('c').length?'':'<div class=em>Nenhum cliente ainda. Eles são criados ao cadastrar pedidos.</div>'}</div>`},
 chat(){C.lr=Date.now();sv();return`<div class=card><h3>${I('chat','#d96f8f',20)}Observações da equipe</h3><div class=ch id=cm>${R('m').sort((a,b)=>a.t-b.t).map(m=>`<div class="ms${m.by==C.who?' me':''}"><small>${esc(m.by)} · ${new Date(m.t).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}${m.p?' · Pedido #'+m.p:''}</small>${esc(m.x)}</div>`).join('')||'<div class=em>Nenhuma mensagem ainda.</div>'}</div>
